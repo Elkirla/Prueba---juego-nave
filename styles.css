@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 1366px;
+    height: 589px;
+    background-color: rgb(0, 0, 0); 
+    font-family: 'Montserrat', sans-serif;
+  }
+  #intro-1{
+    color: rgb(0, 0, 0); 
+    margin-left: 10px; 
+    font-size: 13px;
+  }
+  #intro-2 {
+    display: none;
+    color: rgb(0, 0, 0);
+    margin-left: 10px; 
+    font-size: 10px;
+    animation: subtle-glow 1s ease-in-out infinite alternate;
+}
+
+@keyframes subtle-glow {
+    from {
+        text-shadow: 0 0 2px rgba(0, 255, 0, 0.3), 0 0 4px rgba(0, 255, 100, 0.2);
+    }
+    to {
+        text-shadow: 0 0 7px rgba(71, 247, 71, 0.5), 0 0 30px rgba(0, 255, 120, 0.3);
+    }
+}
+  #player {
+    display: none;
+    position: absolute; /* Cambiado de relative a absolute */
+    color: white;
+    top: 560px;
+    left: 660px; /* Cambiado de margin-left a left */
+    width: 25px; 
+    height: 25px;
+    transition: transform 0.1s ease-out; /* Para suavizar cambios */
+    will-change: transform; /* Optimización para el navegador */
+    pointer-events: none; /* Evita interferencias */
+}
+#hitbox {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: red;
+  border: none;
+  pointer-events: none;
+  opacity: 0;
+  z-index: -1;
+}
+#jugador-gameover {
+  display: none;
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  z-index: 9999;
+}
+#gameboard{
+  display: none;
+  position: absolute;
+  left: 420px;
+  top:20px;
+  border: 2px solid;
+  color: rgb(190, 190, 190);
+  z-index: -1;
+}
+#puntaje{
+display: none;
+color: green;
+font-size: 18px;
+position: absolute;
+left: 100px;
+top:80px;
+}
+#vidajugador{
+  display: none;
+  color: green;
+  font-size: 18px;
+  position: absolute;
+  left: 100px;
+  top:280px;
+}
+#amenaza{
+  display: none;
+  color: green;
+  font-size: 18px;
+  position: absolute;
+  left: 100px;
+  top:180px;
+}
+#radio{
+  display: none;
+  color: green;
+  font-size: 16px;
+  position: absolute;
+  left: 420px;
+  top:560px;
+}
+#enemigo1{ 
+  position: absolute;
+  color: white;
+  left: 650px;
+  top:20px;
+}
+.proyectil {
+  position: absolute;
+  width: 3px;
+  height: 15px;
+  background-color: rgb(255, 0, 0);
+  border-radius: 5px;
+  pointer-events: none;
+}
+#contenedor-gameover{
+  display: none;
+  color: green;
+  font-size: 16px;
+  position: absolute;
+  left: 420px;
+  top:560px;
+}
+#pregame{ 
+  display: none;
+  color: green;
+  text-align: center;
+}
+#contenedor-enemigos {
+  display: flex; /* Organiza las imágenes en fila */
+  gap: 10px; /* Espacio entre imágenes */
+}
+
+.enemigo1{
+  width: 80px; /* Ancho fijo */
+  height: auto; /* Altura proporcional */ 
+}
+.ojo{
+  width: 120px; /* Ancho fijo */
+  height: auto;
+  z-index: 999;
+}
+
+.proyectil-enemigo{
+  width: 60px;
+  height: 70px;
+  z-index: 999;
+  transition: all 0.1s ease-in-out;
+  position: absolute;
+} 
+@keyframes explosion {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(3); opacity: 0; }
+}
+ 
